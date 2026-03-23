@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SOC Insider Threat Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SOC</div>
+        <div class="brand-text">
+          <div class="brand-title">Insider Threat</div>
+          <div class="brand-sub">Realtime monitoring</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="pill" id="wsStatus">Connecting…</div>
+        <div class="pill subtle" id="clock">—</div>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <nav class="nav">
+        <a class="nav-item {{ 'active' if active == 'dashboard' else '' }}" href="/">Dashboard</a>
+        <a class="nav-item {{ 'active' if active == 'alerts' else '' }}" href="/alerts">Alerts</a>
+        <a class="nav-item {{ 'active' if active == 'logs' else '' }}" href="/logs">Live Logs</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="small-label">Data</div>
+        <div class="kv"><span>Alerts</span><span id="sbTotalAlerts">—</span></div>
+        <div class="kv"><span>Open</span><span id="sbOpenAlerts">—</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

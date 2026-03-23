@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page">
+  <div class="page-header">
+    <h1>Live Logs</h1>
+    <div class="hint">Realtime stream (WebSocket). Auto-scrolls; pauses when you scroll up.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2>Log stream</h2>
+      <div class="panel-actions">
+        <input class="input" id="logFilter" placeholder="Filter logs (e.g. Security 4625 powershell)" />
+        <button class="btn" id="clearLogs">Clear</button>
+        <div class="pill subtle" id="logMode">—</div>
+      </div>
+    </div>
+    <div class="logbox big" id="liveLog"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SOC_PAGE = "logs";
+</script>
+{% endblock %}

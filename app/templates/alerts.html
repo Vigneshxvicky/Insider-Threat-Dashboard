@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page">
+  <div class="page-header">
+    <h1>Alerts</h1>
+    <div class="hint">Newest first. Updates in real-time.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <h2>Alert stream</h2>
+      <div class="panel-actions">
+        <button class="btn" id="refreshAlerts">Refresh</button>
+      </div>
+    </div>
+
+    <div class="details" id="alertDetails" hidden>
+      <div class="details-header">
+        <h3>Alert details</h3>
+        <button class="btn" id="closeAlertDetails">Close</button>
+      </div>
+      <div class="details-body" id="alertDetailsBody"></div>
+      <div class="details-body" id="alertRemediation"></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="alertsAllTable">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Severity</th>
+            <th>Rule</th>
+            <th>Title</th>
+            <th>User</th>
+            <th>Host</th>
+            <th>Source IP</th>
+            <th>Technique</th>
+            <th>Risk</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SOC_PAGE = "alerts";
+</script>
+{% endblock %}

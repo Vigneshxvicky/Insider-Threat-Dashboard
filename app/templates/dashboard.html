@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <div class="hint">Realtime insider-threat signals (demo or tailed logs)</div>
+  </div>
+
+  <div class="grid cards">
+    <div class="card">
+      <div class="card-title">Total alerts</div>
+      <div class="card-metric" id="mTotal">—</div>
+      <div class="card-sub" id="mTotalSub">Last 24h: —</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Open alerts</div>
+      <div class="card-metric" id="mOpen">—</div>
+      <div class="card-sub">Needs triage</div>
+    </div>
+    <div class="card sev low">
+      <div class="card-title">Low</div>
+      <div class="card-metric" id="mLow">—</div>
+      <div class="card-sub">Noise / baseline</div>
+    </div>
+    <div class="card sev medium">
+      <div class="card-title">Medium</div>
+      <div class="card-metric" id="mMed">—</div>
+      <div class="card-sub">Investigate</div>
+    </div>
+    <div class="card sev high">
+      <div class="card-title">High</div>
+      <div class="card-metric" id="mHigh">—</div>
+      <div class="card-sub">Action required</div>
+    </div>
+    <div class="card sev critical">
+      <div class="card-title">Critical</div>
+      <div class="card-metric" id="mCrit">—</div>
+      <div class="card-sub">Immediate</div>
+    </div>
+  </div>
+
+  <div class="grid two-col">
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Latest alerts</h2>
+        <div class="panel-actions">
+          <a class="btn" href="/alerts">View all</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="alertsTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Severity</th>
+              <th>Title</th>
+              <th>User</th>
+              <th>Host</th>
+              <th>Risk</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="details" id="alertDetails" hidden>
+        <div class="details-header">
+          <h3>Alert details</h3>
+          <button class="btn" id="closeAlertDetails">Close</button>
+        </div>
+        <div class="details-body" id="alertDetailsBody"></div>
+        <div class="details-body" id="alertRemediation"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Live feed</h2>
+        <div class="panel-actions">
+          <a class="btn" href="/logs">Open logs</a>
+        </div>
+      </div>
+      <div class="logbox" id="dashboardLog"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.SOC_PAGE = "dashboard";
+</script>
+{% endblock %}
